@@ -1,5 +1,4 @@
-Come discusso con Marco venerdì, ho fatto delle modifiche al KS per
-gestire meglio i timeout. Risultato:
+Gestione dei timeout:
 
  * quando inserite un timeout T nella UI, il sistema cercherà di
    rispondere entro T secondi, possibilmente interrompendo la richiesta
@@ -35,7 +34,7 @@ gestire meglio i timeout. Risultato:
 
 Non ho ancora committato le modifiche nè ho modificato i Virtuosi in
 produzione, in modo che possiate prima fare le valutazioni del caso
-(vista anche l'imminente hackathon). Non credo comunque di aver fatto
+(vista anche l'imminente hackhathon). Non credo comunque di aver fatto
 danni, visto che le modifiche al codice sono stato poche (anche se
 toccano più moduli). Potete provare il tutto su kermadec:
 
