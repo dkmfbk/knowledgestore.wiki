@@ -74,3 +74,39 @@ Note:
                                                  ----
                                                  5815
 ```
+
+## Popolamento multi-thread
+
+Durante l'import bulk (BK + annotazioni) ho avuto per 2 volte l'errore:
+
+    23000 SR197: Non unique primary key on DB.DBA.RDF_LANGUAGE.
+
+L'errore ha colpito due batch diversi (= a caso) che di conseguenza sono
+stati caricati solo in parte (4M triple si sono perse). Sembra un
+problema di race condition tra i 20 thread respondabili del caricamento
+concorrente. Si vede che sincronizzazione e controllo di concorrenza in
+Virtuoso seguono un approccio del tipo 'che Dio ce la mandi buona' (aka
+roulette russa) ...
+
+Lessons learnt:
+
+1. un workaround efficace per il problema sopra sembra essere dare
+    *meno* memoria a Virtuoso (passare da 32 GB a 16 GB ha risolto)
+
+2. dopo il caricamento, è opportuno:
+    - riavviare virtuoso (altrimenti ritorna numeri di triple a caso)
+    - via isql-vt, fare:  select * from load_list;  per vedere lo stato
+      dei vari batch caricati, e verificare non ci siano errori strani
+    - controllare bene il numero di triple nel DB rispetto a quello che
+      ci si aspetterebbe (in genere Virtuoso carica qualcosa di più -
+      chissà da dove prende le triple extra...)
+
+3. ma forse, se si tiene ai propri dati, val la pena di usare la
+    vecchia e 'collaudata' ttlp ...
+
+Per chiudere, anche questa volta il throughput in caricamento cresce
+contro-intuitivamente al crescere del dataset... Non solo, anche il
+costo per quadrupla scende. È come se ci fosse un qualche overhead su db
+piccoli. Sarebbe da provare con qualche miliardata di triple (vedi dump
+RDF cars2) per vedere se questi trend proseguono anche con input più
+grandi oppure si invertono (quello sul throughput) o stabilizzano.
