@@ -7,7 +7,10 @@ Download Virtuoso sources from GitHub: https://github.com/openlink/virtuoso-open
 
     export CFLAGS="-O2 -m64"
     ./autogen.sh
-    ./configure --with-readline --prefix=/data/software/virtuoso/7.2.0.1/ --program-transform-name="s/isql/isql-vt/" --with-jdk4_1=/data/software/jdk7/
+    ./configure --with-readline \
+                --prefix=PATH_TO_INSTALL_DIR \
+                --with-jdk4_1=PATH_TO_JDK7_DIR \
+                --program-transform-name="s/isql/isql-vt/" \
     make
     make check # still broken
     make install
