@@ -24,3 +24,10 @@ caricamento statement).
 
 DISCLAIMER: per quanto testato, potrebbero esserci bug nascosti.
 Mandarei comunque online e correggerei nel caso si presentino.
+
+## Update e Delete
+
+```
+19282  Sep 28 17:16:06> wget --post-data '<x:s> <x:p> <x:o> .' --header 'Content-Type: text/turtle' -O /dev/null http://localhost:9058/sparqlupdate
+19283  Sep 28 17:22:43> wget --post-data '<x:s> <x:p> <x:o> .' --header 'Content-Type: text/turtle' -O /dev/null http://localhost:9058/sparqldelete
+```
