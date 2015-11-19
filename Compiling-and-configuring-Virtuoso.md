@@ -35,6 +35,10 @@ See also http://docs.openlinksw.com/virtuoso/databaseadmsrv.html
 - `ServerPort`, `ServerRoot`, `HTTPLogFile` in section `HTTPServer`;
 - `LoadPath`, `LoadNNN` in section `Plugins` (may disable some LoadNNN lines if corresponding plugins are not used)
 
+**Setting Memory**
+To set the right amount of memory, run "status();" from isql-vt, and compute `pages`-`free`.
+Set the result as the NumberOfBuffers (slightly increased). Set MaxDirtyBuffers as 3/4 of NumberOfBuffers.
+
 **SPARQL configuration** (section `SPARQL`):
 
 - `MaxQueryCostEstimationTime` (default 4000 seconds). Better not to set this parameter, as estimated execution times may be wrong and valid queries may be rejected for that reason.
