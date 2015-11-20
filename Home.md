@@ -5,3 +5,4 @@ Welcome to the knowledgestore wiki!
 * [[Virtuoso JDBC connector (in Italian)|JDBC-and-Virtuoso-(in-Italian)]]
 * [[Compiling and configuring Virtuoso|Compiling-and-configuring-Virtuoso]]
 * [[Ripopolare Virtuoso (in Italian)|Ripopolare-Virtuoso-(in-Italian)]]
+* [[Virtuoso full text indexing|Virtuoso-full-text-indexing]]
