@@ -14,7 +14,21 @@ If for whatever reason it doesn't work, the following command forces the full te
 
 While the documentation says it "inserts all missing free-text index items", in practice it seems to recreate the index from scratch, or almost do that. As a reference, on a DB of 95M DBpedia triples it took 570s (around 160/170 Ktriples/s).
 
-## Minor notes (in case things continue not to work)
+
+## Real-time full text indexing (doesn't work in our experience)
+
+According to the documentation, the following command should switch to real-time full text indexing: 
+
+    DB.DBA.VT_BATCH_UPDATE ('DB.DBA.RDF_OBJ', 'OFF', null);
+
+while the following command configures periodic indexing every 10 minutes:
+
+    DB.DBA.VT_BATCH_UPDATE ('DB.DBA.RDF_OBJ', 'ON', 10);
+
+We tried the first one with no effect on successive `ttlp` population commands. I.e., we inserted new data, `ttlp` returned but we weren't able to obtain results using `bif:contains` on newly indexed triples. So it seems we have to stick to asynchronous indexing.
+
+
+## Indexing rules (no need to mess with them)
 
 Internally, Virtuoso has a table `DB.DBA.RDF_OBJ_FT_RULES` where each tuple is a rule saying which literals should be indexed (the table should be something like graph URI, property URI, 'All' constants, the latter standing for some human-readable reason for indexing those literals). The following command lists the content of that table:  
 
@@ -24,18 +38,6 @@ It should contain a tuple (null, null, ALL) which stands for a rule requiring al
 
     DB.DBA.RDF_OBJ_FT_RULE_ADD (null, null, 'All');
     DB.DBA.RDF_OBJ_FT_RULE_DEL (null, null, 'All');
-
-
-
-DB.DBA.VT_BATCH_UPDATE ('DB.DBA.RDF_OBJ', 'OFF', null);
-
-abilita indexing full text in real time
-
-DB.DBA.VT_BATCH_UPDATE ('DB.DBA.RDF_OBJ', 'ON', 10);
-
-configura indexing full text ogni 10 minuti
-
-
 
 
 
